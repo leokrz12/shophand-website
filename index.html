@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="ShopHand helps small businesses draft customer replies, quotes, follow-ups, and social posts for review.">
+  <title>ShopHand — A helping hand for your business</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #171329;
+      --muted: #625e70;
+      --purple: #6d35d4;
+      --pink: #c52d83;
+      --line: #e8e4ef;
+      --soft: #f8f6fc;
+      --white: #fff;
+      --shadow: 0 16px 44px rgb(34 20 64 / 9%);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
+    body { margin: 0; color: var(--ink); line-height: 1.6; background: var(--white); }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 3px solid #f59e0b; outline-offset: 3px; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+    .skip-link {
+      position: absolute; z-index: 20; top: 8px; left: 8px; padding: 10px 14px;
+      color: #fff; background: var(--ink); border-radius: 8px; transform: translateY(-150%);
+    }
+    .skip-link:focus { transform: translateY(0); }
+
+    .site-header {
+      position: sticky; z-index: 10; top: 0; background: rgb(255 255 255 / 94%);
+      border-bottom: 1px solid var(--line); backdrop-filter: blur(12px);
+    }
+    .nav-row { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .logo {
+      color: var(--purple); font-size: 1.55rem; font-weight: 900; letter-spacing: -.06em;
+      white-space: nowrap;
+    }
+    .nav-panel { display: flex; align-items: center; gap: 28px; }
+    .nav-links { display: flex; align-items: center; gap: 26px; }
+    .nav-links a { color: #403a50; font-size: .95rem; font-weight: 650; }
+    .nav-links a:hover { color: var(--purple); }
+    .menu-toggle {
+      display: none; padding: 9px 12px; color: var(--ink); background: #fff;
+      border: 1px solid var(--line); border-radius: 10px; cursor: pointer;
+    }
+    .button {
+      display: inline-flex; min-height: 48px; align-items: center; justify-content: center;
+      padding: 12px 21px; color: #fff; background: linear-gradient(100deg, var(--purple), var(--pink));
+      border: 0; border-radius: 12px; box-shadow: 0 8px 20px rgb(109 53 212 / 22%);
+      font-weight: 750; cursor: pointer; transition: transform .16s ease, box-shadow .16s ease;
+    }
+    .button:hover { transform: translateY(-2px); box-shadow: 0 12px 25px rgb(109 53 212 / 28%); }
+    .button-light { color: var(--purple); background: #fff; box-shadow: none; }
+    .button-light:hover { box-shadow: 0 8px 24px rgb(0 0 0 / 14%); }
+
+    .hero {
+      overflow: hidden; padding: 92px 0 74px; text-align: center;
+      background: radial-gradient(ellipse at 18% 18%, #eee7ff 0, transparent 40%),
+                  radial-gradient(ellipse at 82% 23%, #fde8f3 0, transparent 42%), #fff;
+    }
+    .eyebrow {
+      display: inline-flex; margin-bottom: 18px; padding: 6px 13px; color: #5423a7;
+      background: #eee7ff; border-radius: 99px; font-size: .88rem; font-weight: 750;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 860px; margin: 0 auto 20px; font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1.06; letter-spacing: -.055em; }
+    .gradient-text { color: var(--purple); }
+    .hero-copy { max-width: 680px; margin: 0 auto 28px; color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.25rem); }
+    .fine-print { margin: 12px 0 0; color: #514c5e; font-size: .9rem; }
+    .hero-note { max-width: 590px; margin: 28px auto 0; padding: 13px 16px; color: #403a50; background: rgb(255 255 255 / 75%); border: 1px solid var(--line); border-radius: 12px; font-size: .9rem; }
+
+    section { padding: 82px 0; }
+    .section-heading { max-width: 700px; margin: 0 auto 42px; text-align: center; }
+    h2 { margin-bottom: 10px; font-size: clamp(2rem, 4vw, 2.75rem); line-height: 1.15; letter-spacing: -.04em; }
+    .section-heading p { margin-bottom: 0; color: var(--muted); font-size: 1.08rem; }
+    .soft-section { background: var(--soft); }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .card {
+      padding: 26px; background: #fff; border: 1px solid var(--line);
+      border-radius: 18px; box-shadow: 0 4px 14px rgb(23 19 41 / 4%);
+    }
+    .card-icon { display: block; margin-bottom: 13px; font-size: 1.8rem; }
+    .card h3 { margin-bottom: 7px; font-size: 1.15rem; }
+    .card p { margin-bottom: 0; color: var(--muted); }
+    .step-number {
+      display: grid; width: 42px; height: 42px; margin-bottom: 16px; place-items: center;
+      color: #fff; background: var(--purple); border-radius: 50%; font-weight: 800;
+    }
+    .plan { display: flex; flex-direction: column; }
+    .plan h3 { margin-bottom: 4px; font-size: 1.25rem; }
+    .price { margin: 4px 0 12px; font-size: 2.5rem; font-weight: 850; letter-spacing: -.04em; }
+    .price span { color: var(--muted); font-size: 1rem; font-weight: 500; letter-spacing: 0; }
+    .plan-description { min-height: 48px; color: var(--muted); }
+    .plan ul { flex: 1; margin: 8px 0 22px; padding: 0; list-style: none; }
+    .plan li { padding: 5px 0; color: #403a50; }
+    .plan li::before { content: "✓"; margin-right: 9px; color: var(--purple); font-weight: 900; }
+    .plan .button { align-self: flex-start; }
+    .popular { border: 2px solid var(--purple); }
+    .popular-label { margin-bottom: 10px; color: var(--purple); font-size: .78rem; font-weight: 850; letter-spacing: .06em; }
+    .pricing-note { margin: 20px auto 0; color: var(--muted); text-align: center; font-size: .9rem; }
+    .industry { background: linear-gradient(140deg, #f8f6fc, #fff4f9); }
+    .industry-card { padding: 24px; background: #fff; border: 1px solid var(--line); border-radius: 16px; }
+    .industry-card p { margin: 0; color: var(--muted); }
+    .industry-card strong { display: block; margin-bottom: 5px; color: var(--ink); }
+
+    .faq-list { max-width: 780px; margin: 0 auto; }
+    details { margin-bottom: 12px; padding: 17px 20px; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+    summary { cursor: pointer; font-weight: 750; }
+    details p { margin: 10px 0 0; color: var(--muted); }
+
+    .signup {
+      padding: 82px 0; color: #fff; text-align: center;
+      background: linear-gradient(130deg, #401b83, #a21d68);
+    }
+    .signup h2 { color: #fff; }
+    .signup-intro { margin-bottom: 22px; color: #f5eefe; font-size: 1.1rem; }
+    .signup-form { display: flex; max-width: 560px; margin: 0 auto; justify-content: center; gap: 10px; }
+    .signup-form input {
+      width: 100%; min-width: 0; min-height: 50px; padding: 12px 15px;
+      color: var(--ink); background: #fff; border: 2px solid transparent; border-radius: 11px;
+    }
+    .signup-form input:focus { border-color: #fbbf24; outline: 3px solid rgb(251 191 36 / 40%); }
+    .demo-notice { max-width: 620px; margin: 16px auto 0; color: #f5eefe; font-size: .88rem; }
+    .form-status { min-height: 1.6em; margin: 18px 0 0; font-weight: 750; }
+    footer { padding: 28px 0; color: var(--muted); text-align: center; font-size: .9rem; }
+    .visually-hidden {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+
+    @media (max-width: 800px) {
+      .menu-toggle { display: inline-flex; align-items: center; gap: 7px; }
+      .nav-row { position: relative; }
+      .nav-panel {
+        display: none; position: absolute; top: calc(100% + 1px); right: 0; left: 0;
+        align-items: stretch; padding: 18px 20px 20px; background: #fff;
+        border-bottom: 1px solid var(--line); box-shadow: var(--shadow);
+      }
+      .nav-panel.is-open { display: flex; flex-direction: column; gap: 16px; }
+      .nav-links { align-items: stretch; flex-direction: column; gap: 0; }
+      .nav-links a { padding: 10px 0; }
+      .nav-panel > .button { align-self: flex-start; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .wrap { width: min(100% - 32px, 1120px); }
+      .hero { padding: 72px 0 58px; }
+      section, .signup { padding: 64px 0; }
+      .grid { grid-template-columns: 1fr; }
+      .signup-form { flex-direction: column; }
+      .signup-form .button { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap nav-row">
+      <a class="logo" href="#top" aria-label="ShopHand home">ShopHand</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+        <span aria-hidden="true">☰</span><span class="menu-label">Menu</span>
+      </button>
+      <div class="nav-panel" id="primary-navigation">
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="#features">Features</a>
+          <a href="#how-it-works">How it works</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <a class="button" href="#signup">Join the waitlist</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div id="top"></div>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <span class="eyebrow">A helping hand for small business</span>
+        <h1 id="hero-title">More time for your business. <span class="gradient-text">Less time on busywork.</span></h1>
+        <p class="hero-copy">ShopHand helps you draft customer replies, quotes, follow-ups, and social posts in your business’s voice, ready for you to review.</p>
+        <a class="button" href="#signup">Get early access</a>
+        <p class="fine-print">No account or payment is created on this demo page.</p>
+        <p class="hero-note">You stay in control: drafts are for review, not sent automatically.</p>
+      </div>
+    </section>
+
+    <section id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2 id="features-title">A hand with the everyday work</h2>
+          <p>Spend less time starting from a blank page and more time looking after your customers.</p>
+        </div>
+        <div class="grid">
+          <article class="card"><span class="card-icon" aria-hidden="true">✉</span><h3>Email reply drafts</h3><p>Prepare helpful replies to common customer questions in your preferred tone.</p></article>
+          <article class="card"><span class="card-icon" aria-hidden="true">▤</span><h3>Quote drafts</h3><p>Turn request details and the prices you provide into a clear quote draft.</p></article>
+          <article class="card"><span class="card-icon" aria-hidden="true">▣</span><h3>Social post ideas</h3><p>Get a starting point for posts that you can edit and schedule yourself.</p></article>
+          <article class="card"><span class="card-icon" aria-hidden="true">↗</span><h3>Follow-up drafts</h3><p>Write a polite follow-up when a customer has not replied to a quote.</p></article>
+          <article class="card"><span class="card-icon" aria-hidden="true">☆</span><h3>Review request drafts</h3><p>Prepare a friendly message inviting a customer to share their experience.</p></article>
+          <article class="card"><span class="card-icon" aria-hidden="true">✓</span><h3>You review every draft</h3><p>Check details, make changes, and decide what to send or publish.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="soft-section" id="how-it-works" aria-labelledby="steps-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2 id="steps-title">A simple way to get started</h2>
+          <p>Keep your process familiar and decide what works for your business.</p>
+        </div>
+        <div class="grid">
+          <article class="card"><span class="step-number" aria-hidden="true">1</span><h3>Share your business details</h3><p>Add the services, prices, and writing style you want drafts to reflect.</p></article>
+          <article class="card"><span class="step-number" aria-hidden="true">2</span><h3>Get a first draft</h3><p>Use your customer’s request and business details to create a starting point.</p></article>
+          <article class="card"><span class="step-number" aria-hidden="true">3</span><h3>Review and decide</h3><p>Check the result, edit as needed, and choose whether to use it.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" aria-labelledby="pricing-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2 id="pricing-title">Straightforward plans</h2>
+          <p>Illustrative plan options for the ShopHand product concept.</p>
+        </div>
+        <div class="grid">
+          <article class="card plan">
+            <h3>Starter</h3><p class="price">$49<span> / month</span></p>
+            <p class="plan-description">For one person getting help with customer messages.</p>
+            <ul><li>Email reply drafts</li><li>Quote drafts</li><li>1 user</li></ul>
+            <a class="button" href="#signup">Join the waitlist</a>
+          </article>
+          <article class="card plan popular">
+            <p class="popular-label">POPULAR OPTION</p><h3>Growth</h3><p class="price">$129<span> / month</span></p>
+            <p class="plan-description">More help with customer follow-up and marketing drafts.</p>
+            <ul><li>Everything in Starter</li><li>Social post drafts</li><li>Follow-up drafts</li><li>Review request drafts</li></ul>
+            <a class="button" href="#signup">Join the waitlist</a>
+          </article>
+          <article class="card plan">
+            <h3>Pro</h3><p class="price">$299<span> / month</span></p>
+            <p class="plan-description">For teams that need shared access and extra support.</p>
+            <ul><li>Everything in Growth</li><li>Up to 5 users</li><li>Custom branding</li><li>Priority support</li></ul>
+            <a class="button" href="#signup">Join the waitlist</a>
+          </article>
+        </div>
+        <p class="pricing-note">Prices and features are examples, not an offer to purchase. Checkout and subscriptions are not connected.</p>
+      </div>
+    </section>
+
+    <section class="industry" aria-labelledby="industry-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2 id="industry-title">Made with local businesses in mind</h2>
+          <p>Useful wherever customer communication is part of the day.</p>
+        </div>
+        <div class="grid">
+          <div class="industry-card"><strong>Home services</strong><p>Prepare an estimate reply or a follow-up after a visit.</p></div>
+          <div class="industry-card"><strong>Salons and studios</strong><p>Draft answers to appointment and service questions.</p></div>
+          <div class="industry-card"><strong>Shops and makers</strong><p>Start a product post or a response to an order question.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2 id="faq-title">Frequently asked questions</h2>
+          <p>What this page does—and does not—do.</p>
+        </div>
+        <div class="faq-list">
+          <details><summary>Will ShopHand send messages without my approval?</summary><p>This page does not connect to email or social accounts. The product concept is based on drafts that you review; no automatic sending is available here.</p></details>
+          <details><summary>Does this page sign me up for a trial?</summary><p>No. There is no account creation, trial, billing, or checkout on this demo page.</p></details>
+          <details><summary>What happens when I submit my email?</summary><p>Nothing is sent to a server or saved. The form only shows a local confirmation in your browser so you can try the interaction.</p></details>
+          <details><summary>Are the listed prices final?</summary><p>No. The plan prices and features are illustrative examples and are not an active offer.</p></details>
+          <details><summary>Is customer data connected or stored?</summary><p>No business inboxes or customer records are connected to this page. Product data-handling details would need to be provided before a real service launches.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="signup" id="signup" aria-labelledby="signup-title">
+      <div class="wrap">
+        <h2 id="signup-title">Interested in ShopHand?</h2>
+        <p class="signup-intro">Try the waitlist interaction on this demo page.</p>
+        <form class="signup-form" id="waitlist-form">
+          <label class="visually-hidden" for="email">Email address</label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+          <button class="button button-light" id="try-demo" type="button">Try the demo</button>
+        </form>
+        <p class="demo-notice">Demo only: your email is not transmitted, collected, or saved. This form does not create a waitlist entry.</p>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap"><p>© <span id="current-year">2026</span> ShopHand. Product concept demo; no account, checkout, or email collection.</p></div>
+  </footer>
+
+  <script>
+    const menuButton = document.querySelector(".menu-toggle");
+    const navigation = document.querySelector("#primary-navigation");
+    const menuLabel = document.querySelector(".menu-label");
+
+    menuButton.addEventListener("click", () => {
+      const isExpanded = menuButton.getAttribute("aria-expanded") === "true";
+      menuButton.setAttribute("aria-expanded", String(!isExpanded));
+      navigation.classList.toggle("is-open", !isExpanded);
+      menuLabel.textContent = isExpanded ? "Menu" : "Close";
+    });
+
+    navigation.addEventListener("click", (event) => {
+      if (event.target.closest("a")) {
+        navigation.classList.remove("is-open");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuLabel.textContent = "Menu";
+      }
+    });
+
+    const waitlistForm = document.querySelector("#waitlist-form");
+    const emailInput = document.querySelector("#email");
+    const demoButton = document.querySelector("#try-demo");
+    const showDemoConfirmation = () => {
+      if (!waitlistForm.reportValidity()) return;
+      waitlistForm.reset();
+      document.querySelector("#form-status").textContent =
+        "Demo complete. Your email was not sent or saved.";
+    };
+
+    demoButton.addEventListener("click", showDemoConfirmation);
+    emailInput.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        showDemoConfirmation();
+      }
+    });
+
+    document.querySelector("#current-year").textContent = String(new Date().getFullYear());
+  </script>
+</body>
+</html>
